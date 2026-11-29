@@ -84,6 +84,9 @@
   .trk-alert{display:none;margin:22px 28px 0;padding:14px 16px;border-radius:14px;background:var(--red-soft);border:1px solid #f0c4c9;
              color:#7a0d16;font-size:15px;gap:12px;align-items:flex-start}
   .trk-alert svg{color:var(--red);margin-top:1px}
+  .trk-alert.info{background:var(--blue-soft);border-color:#cfe3f8;color:#1c4f80}
+  .trk-alert.info svg{color:var(--blue)}
+  .trk-alert.info b{color:#123a5e}
   .trk-alert b{display:block;color:#5c0a11;margin-bottom:2px}
 
   /* stepper */
@@ -142,6 +145,21 @@
     .trk-feats{grid-template-columns:1fr}
     .trk-foot .trk-in{grid-template-columns:1fr;gap:22px}
   }
+  /* status card (top of the result) */
+  .trk-result{scroll-margin-top:90px}
+  .trk-sum{margin:-1px -1px 0;padding:24px 28px;border-radius:20px 20px 0 0;color:#fff;background:linear-gradient(135deg,#278be3,#1f74c2);display:flex;gap:18px;align-items:center}
+  .trk-sum.warn{background:linear-gradient(135deg,#b3131f,#8f0f19)}
+  .trk-sum.done{background:linear-gradient(135deg,#17a34a,#128a3e)}
+  .trk-sum-ic{width:60px;height:60px;border-radius:18px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+  .trk-sum-ic svg{width:30px;height:30px}
+  .trk-sum-body{flex:1;min-width:0}
+  .trk-sum small{display:block;opacity:.88;font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+  .trk-sum b{display:block;font-size:26px;line-height:1.15;margin:3px 0 4px;letter-spacing:-.3px}
+  .trk-sum span{display:block;font-size:15px;opacity:.95}
+  .trk-sum-mini{display:flex;gap:5px;margin-top:12px;max-width:420px}
+  .trk-sum-mini i{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.3)}
+  .trk-sum-mini i.on{background:#fff}
+
   /* shipping method badge + history */
   .trk-method{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;background:var(--blue-soft);color:var(--blue)}
   .trk-method.sea{background:#e8f6f6;color:#0f7c86}
@@ -200,7 +218,16 @@
     .trk-visual{height:340px;max-width:480px;width:100%}
     .trk-n2{top:200px}
   }
+  @media (max-width:900px){
+    .searched .trk-visual,.searched .trk-hero h1,.searched .trk-hero p,.searched .trk-eyebrow,.searched .trk-hint{display:none}
+    .searched .trk-hero{padding:20px 0 14px}
+    .searched .trk-search{margin-top:0}
+    .searched .trk-main{padding-top:12px}
+  }
   @media (max-width:520px){
+    .trk-sum{padding:20px;gap:14px}
+    .trk-sum-ic{width:52px;height:52px;border-radius:15px}
+    .trk-sum b{font-size:22px}
     .trk-visual{height:330px}
     .trk-box{left:0;width:200px}
     .trk .trk-box-svg{width:180px!important;height:164px!important}
@@ -270,9 +297,14 @@
   <main class="trk-main"><div class="trk-in">
 
     <section class="trk-card trk-result" id="trkResult">
-      <div class="trk-rhead">
-        <div><div class="trk-label">Tracking number</div><div class="trk-tn" id="rNum"></div><span class="trk-method" id="rMethod"></span></div>
-        <div class="trk-badge" id="rBadge"></div>
+      <div class="trk-sum" id="trkSum">
+        <div class="trk-sum-ic" id="sIco"></div>
+        <div class="trk-sum-body">
+          <small id="sMeta"></small>
+          <b id="sStatus"></b>
+          <span id="sEta"></span>
+          <div class="trk-sum-mini" id="sMini"></div>
+        </div>
       </div>
       <div class="trk-alert" id="rAlert">
         <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -374,24 +406,27 @@
     var sea = p.method === 'Sea';
     if (p.steps && p.steps.length) steps = p.steps;
     else steps = DEFAULT_STEPS.map(function (x) { return (sea && x === 'Flight Departed') ? 'Ship Departed' : x; });
-    var mb = $('rMethod');
-    mb.className = 'trk-method' + (sea ? ' sea' : '');
-    mb.innerHTML = svg(sea ? I.ship : I.plane) + (sea ? 'Sea freight' : 'Air freight');
-    mb.style.display = p.method ? 'inline-flex' : 'none';
     $('trkError').style.display = 'none';
     $('trkFeats').style.display = 'none';
-    $('rNum').textContent = p.tracking;
     $('rStore').textContent = p.store || '–';
     $('rEta').textContent = p.eta || '–';
     $('rUpd').textContent = p.updated || '–';
 
     var isWarn = WARN.indexOf(p.status) > -1;
     var last = steps[steps.length - 1];
-    var badge = $('rBadge');
-    badge.textContent = p.status || 'Unknown';
-    badge.className = 'trk-badge' + (isWarn ? ' warn' : (p.status === last ? ' done' : ''));
+    var isDone = p.status === last;
+    var cur = steps.indexOf(isWarn ? (p.step || '') : p.status); if (cur < 0) cur = 0;
+    $('trkSum').className = 'trk-sum' + (isWarn ? ' warn' : (isDone ? ' done' : ''));
+    $('sIco').innerHTML = svg(isWarn ? I.warn : (isDone ? I.check : (sea ? I.ship : I.plane)));
+    $('sMeta').textContent = (p.method ? (sea ? 'Sea freight' : 'Air freight') + ' \u00b7 ' : '') + p.tracking;
+    $('sStatus').textContent = p.status || 'Unknown';
+    $('sEta').textContent = p.eta ? 'Estimated arrival: ' + p.eta : '';
+    var mini = ''; for (var q = 0; q < steps.length; q++) mini += '<i class="' + (q <= cur ? 'on' : '') + '"></i>';
+    $('sMini').innerHTML = mini;
 
     var alert = $('rAlert');
+    alert.className = 'trk-alert' + (isWarn ? '' : ' info');
+    alert.querySelector('svg').innerHTML = isWarn ? I.warn : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>';
     if (p.message) { $('rMsg').textContent = p.message; alert.style.display = 'flex'; }
     else alert.style.display = 'none';
 
@@ -423,6 +458,8 @@
     });
     $('rHistWrap').style.display = (p.history && p.history.length) ? 'block' : 'none';
     $('trkResult').style.display = 'block';
+    document.querySelector('.trk').classList.add('searched');
+    if (window.innerWidth > 900) $('trkResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function showError(title, text) {
@@ -430,6 +467,7 @@
     $('trkFeats').style.display = 'none';
     $('eTitle').textContent = title; $('eText').textContent = text;
     $('trkError').style.display = 'flex';
+    document.querySelector('.trk').classList.add('searched');
   }
 
   function track(raw) {
