@@ -10,8 +10,8 @@
 <body style="margin:0;">
 
 <style>
-  .trk{--navy:#33424c;--blue:#278be3;--blue-soft:#ecf5fd;--red:#d44848;--red-soft:#fdf1f1;--ok:#17a34a;--ok-soft:#eafaf0;
-       --bg:#ffffff;--bg2:#f7f8fb;--line:#e9ecf3;--text:#0f172a;--muted:#6b7280;
+  .trk{--navy:#0e1116;--blue:#278be3;--blue-soft:#ecf5fd;--red:#b3131f;--red-soft:#fbecee;--ok:#17a34a;--ok-soft:#eafaf0;
+       --bg:#ffffff;--bg2:#f7f8fb;--line:#e9ecf3;--text:#0a0c10;--muted:#4b5563;
        font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
        color:var(--text);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
   .trk *{box-sizing:border-box}
@@ -20,7 +20,7 @@
   .trk-in{max-width:1080px;margin:0 auto;padding:0 24px}
 
   /* announcement */
-  .trk-banner{display:none;background:var(--red-soft);color:#a33434;font-size:14px;font-weight:600;border-bottom:1px solid #f6d3d3}
+  .trk-banner{display:none;background:var(--red-soft);color:#8f0f19;font-size:14px;font-weight:600;border-bottom:1px solid #f0c4c9}
   .trk-banner .trk-in{display:flex;gap:10px;align-items:center;justify-content:center;padding-top:10px;padding-bottom:10px;text-align:center}
 
   /* nav */
@@ -29,7 +29,7 @@
   .trk-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.2px;color:var(--navy)}
   .trk-logo{height:34px;width:auto;display:block}
   .trk-brand em{font-style:normal;color:var(--blue)}
-  .trk-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--red),#b83a3a);display:grid;place-items:center;box-shadow:0 6px 14px rgba(212,72,72,.25)}
+  .trk-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--red),#8f0f19);display:grid;place-items:center;box-shadow:0 6px 14px rgba(179,19,31,.25)}
   .trk-mark svg{width:19px;height:19px;stroke:#fff}
   .trk-links{display:flex;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
   .trk-links a{padding:8px 14px;border-radius:999px}
@@ -38,7 +38,7 @@
 
   /* hero */
   .trk-hero{position:relative;overflow:hidden;padding:76px 0 120px;
-            background:radial-gradient(600px 300px at 15% 0%,rgba(212,72,72,.08),transparent 70%),
+            background:radial-gradient(600px 300px at 15% 0%,rgba(179,19,31,.08),transparent 70%),
                        radial-gradient(700px 340px at 90% 10%,rgba(39,139,227,.10),transparent 70%),
                        linear-gradient(180deg,#f7f9ff,#fff)}
   .trk-hero::after{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
@@ -62,8 +62,8 @@
                    text-transform:uppercase;letter-spacing:.5px;background:transparent;min-width:0}
   .trk-field input::placeholder{text-transform:none;font-weight:400;letter-spacing:0;color:#9aa3b2}
   .trk-form button{border:0;border-radius:12px;background:var(--red);color:#fff;font:inherit;font-weight:700;font-size:16px;
-                   padding:0 30px;cursor:pointer;transition:transform .1s,background .15s;box-shadow:0 6px 16px -4px rgba(212,72,72,.45)}
-  .trk-form button:hover{background:#bf3b3b}
+                   padding:0 30px;cursor:pointer;transition:transform .1s,background .15s;box-shadow:0 6px 16px -4px rgba(179,19,31,.45)}
+  .trk-form button:hover{background:#8f0f19}
   .trk-form button:active{transform:scale(.98)}
   .trk-form button:disabled{opacity:.65;cursor:wait}
   .trk-hint{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
@@ -81,10 +81,10 @@
   .trk-badge.done{background:var(--ok-soft);color:var(--ok)}
   .trk-badge.warn{background:var(--red-soft);color:var(--red)}
 
-  .trk-alert{display:none;margin:22px 28px 0;padding:14px 16px;border-radius:14px;background:var(--red-soft);border:1px solid #f6d3d3;
-             color:#8f2e2e;font-size:15px;gap:12px;align-items:flex-start}
+  .trk-alert{display:none;margin:22px 28px 0;padding:14px 16px;border-radius:14px;background:var(--red-soft);border:1px solid #f0c4c9;
+             color:#7a0d16;font-size:15px;gap:12px;align-items:flex-start}
   .trk-alert svg{color:var(--red);margin-top:1px}
-  .trk-alert b{display:block;color:#6e2222;margin-bottom:2px}
+  .trk-alert b{display:block;color:#5c0a11;margin-bottom:2px}
 
   /* stepper */
   .trk-steps{list-style:none;margin:0;padding:34px 28px 30px;display:flex}
@@ -98,7 +98,7 @@
   .trk-steps li.done .trk-ico{background:var(--ok-soft);border-color:#bfe9cf;color:var(--ok)}
   .trk-steps li.current{color:var(--navy)}
   .trk-steps li.current .trk-ico{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 18px -6px rgba(39,139,227,.55)}
-  .trk-steps li.current.warn .trk-ico{background:var(--red);border-color:var(--red);box-shadow:0 8px 18px -6px rgba(212,72,72,.55)}
+  .trk-steps li.current.warn .trk-ico{background:var(--red);border-color:var(--red);box-shadow:0 8px 18px -6px rgba(179,19,31,.55)}
   .trk-steps li.current.warn{color:var(--red)}
 
   .trk-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 28px 28px}
@@ -215,7 +215,7 @@
 
     <div class="trk-visual" aria-hidden="true">
       <svg class="trk-route" viewBox="0 0 480 400" preserveAspectRatio="none">
-        <defs><linearGradient id="trkGrad" x1="0" x2="1"><stop offset="0" stop-color="#278be3"/><stop offset="1" stop-color="#d44848"/></linearGradient></defs>
+        <defs><linearGradient id="trkGrad" x1="0" x2="1"><stop offset="0" stop-color="#278be3"/><stop offset="1" stop-color="#b3131f"/></linearGradient></defs>
         <path d="M80 80 C 240 -20, 390 110, 410 270"/>
       </svg>
       <div class="trk-node trk-n1"><span class="trk-dot"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><div><b>Miami, USA</b>Warehouse</div></div>
