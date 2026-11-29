@@ -284,13 +284,13 @@
   // Leave it empty to preview with demo data (try SFI1001, SFI1002, SFI1003).
   var API_URL = 'https://script.google.com/macros/s/AKfycbzIyPWDqf8bXFeMkNvGY2JHERimLhPztFtGJ6yfh4Z6CVj9dm7_kEFeiTA_4w_JQ0lY/exec';
 
-  var DEFAULT_STEPS = ['Ordered','Shipped by Seller','Delivered in USA','In Transit to PBM','Arrived in Suriname','Ready for Pickup / Delivery','Delivered'];
+  var DEFAULT_STEPS = ['Ordered','Shipped by Seller','Delivered in USA','Flight Departed','Arrived in Suriname','Ready for Pickup / Delivery','Delivered'];
   var WARN = ['Delayed','On Hold'];
 
   var DEMO = {
     announcement: 'Demo mode – connect your Google Sheet to show real data.',
     packages: {
-      SFI1001:{tracking:'SFI1001',store:'Amazon',status:'In Transit to PBM',step:'In Transit to PBM',eta:'Sat 05 Dec 2026',updated:'28 Nov 2026, 10:15',message:''},
+      SFI1001:{tracking:'SFI1001',store:'Amazon',status:'Flight Departed',step:'Flight Departed',eta:'Sat 05 Dec 2026',updated:'28 Nov 2026, 10:15',message:''},
       SFI1002:{tracking:'SFI1002',store:'Shein',status:'Ready for Pickup / Delivery',step:'Ready for Pickup / Delivery',eta:'Fri 27 Nov 2026',updated:'27 Nov 2026, 16:40',message:'Pick up Mon–Sat, 9:00–17:00'},
       SFI1003:{tracking:'SFI1003',store:'Amazon',status:'Delayed',step:'Delivered in USA',eta:'Mon 07 Dec 2026',updated:'26 Nov 2026, 09:05',message:'Package delayed from Amazon'}
     }
