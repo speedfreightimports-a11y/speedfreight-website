@@ -181,6 +181,12 @@
   .trk-plane{position:absolute;left:46%;top:22%;width:58px;height:58px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(39,139,227,.6);animation:trkFloat 4s ease-in-out infinite}
   .trk-plane svg{width:26px;height:26px}
   @keyframes trkFloat{50%{transform:translateY(-8px)}}
+  .trk-box{position:absolute;left:4%;bottom:0;width:230px;text-align:center}
+  .trk-box-svg{width:220px!important;height:200px!important;display:block;margin:0 auto}
+  .trk .trk-box-svg *{stroke:none}
+  .trk-box-tag{display:inline-flex;align-items:center;gap:8px;margin-top:-6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;color:var(--navy);box-shadow:0 10px 24px -12px rgba(15,23,42,.3)}
+  .trk-box-tag svg{width:16px;height:16px;color:var(--red)}
+  .trk-dot2{width:8px;height:8px;border-radius:50%;background:var(--blue)}
   .trk-demo{position:absolute;left:0;bottom:0;width:290px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 24px 50px -20px rgba(15,23,42,.3)}
   .trk-demo-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
   .trk-demo small{color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
@@ -196,9 +202,10 @@
   }
   @media (max-width:520px){
     .trk-visual{height:330px}
-    .trk-demo{width:240px;left:0}
+    .trk-box{left:0;width:200px}
+    .trk .trk-box-svg{width:180px!important;height:164px!important}
     .trk-n1{top:0}.trk-n2{top:96px}
-    .trk-plane{left:16%;top:36%;width:50px;height:50px}
+    .trk-plane{left:64%;top:62%;width:50px;height:50px}
   }
 </style>
 
@@ -242,10 +249,21 @@
       <div class="trk-node trk-n1"><span class="trk-dot"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span><div><b>Miami, USA</b>Warehouse</div></div>
       <div class="trk-plane"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div>
       <div class="trk-node trk-n2"><span class="trk-dot"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Paramaribo</b>Suriname</div></div>
-      <div class="trk-demo">
-        <div class="trk-demo-top"><div><small>Tracking</small><div class="trk-demo-tn">SFI 10482</div></div><span class="trk-demo-badge">In transit</span></div>
-        <div class="trk-bar"><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i></div>
-        <div class="trk-demo-lbl"><span>Miami</span><span>Paramaribo</span></div>
+      <div class="trk-box" aria-hidden="true">
+        <svg viewBox="0 0 220 200" class="trk-box-svg">
+          <ellipse cx="110" cy="182" rx="84" ry="10" fill="rgba(15,23,42,.10)"/>
+          <polygon points="110,30 196,72 110,114 24,72" fill="#e7c08b"/>
+          <polygon points="24,72 110,114 110,182 24,140" fill="#d4a56a"/>
+          <polygon points="196,72 110,114 110,182 196,140" fill="#c08f55"/>
+          <polygon points="88,41 132,62 132,73 88,52" fill="#f2ddb8"/>
+          <polygon points="67,51 153,93 153,104 67,62" fill="#b3131f" opacity=".9"/>
+          <polygon points="153,93 153,104 110,125 110,114" fill="#8f0f19"/>
+          <polygon points="40,98 90,122 90,150 40,126" fill="#fff"/>
+          <polygon points="46,106 84,124 84,129 46,111" fill="#278be3"/>
+          <polygon points="46,116 74,129 74,133 46,120" fill="#c9d2df"/>
+          <polygon points="46,124 78,139 78,143 46,128" fill="#c9d2df"/>
+        </svg>
+        <div class="trk-box-tag"><span class="trk-dot2"></span>USA <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg> Suriname</div>
       </div>
     </div>
   </div></header>
