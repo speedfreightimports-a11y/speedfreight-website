@@ -435,7 +435,10 @@
     $('sIco').innerHTML = svg(isWarn ? I.warn : (isDone ? I.check : (sea ? I.ship : I.plane)));
     $('sMeta').textContent = (p.method ? (sea ? 'Sea freight' : 'Air freight') + ' \u00b7 ' : '') + p.tracking;
     $('sStatus').textContent = p.status || 'Unknown';
-    $('sEta').textContent = p.eta ? 'Estimated arrival: ' + p.eta : '';
+    var sEta = p.eta ? 'Estimated arrival: ' + p.eta : '';
+    if (!isWarn && p.status === 'Ready for Pickup / Delivery' && p.updated) sEta = 'Ready since: ' + p.updated;
+    else if (isDone && p.updated) sEta = 'Delivered on: ' + String(p.updated).split(',')[0];
+    $('sEta').textContent = sEta;
     var mini = ''; for (var q = 0; q < steps.length; q++) mini += '<i class="' + (q <= cur ? 'on' : '') + '"></i>';
     $('sMini').innerHTML = mini;
 
