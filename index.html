@@ -296,6 +296,14 @@
   .trk-aurora .trk-fc{background:#fff!important}
   .trk-aurora .trk-form{background:#fff!important}
   @media (max-width:700px){.trk .wm{width:230%;height:auto;left:-20%;top:120px}}
+
+  .trk{min-height:100vh;display:flex;flex-direction:column}
+  .trk:not(.searched) .trk-hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+  .trk:not(.searched) .trk-hero>.trk-in{width:100%;box-sizing:border-box}
+  .sfi-foot{margin-top:auto;text-align:center;padding:22px 16px 26px;border-top:1px solid #edf0f4;background:#fff;position:relative;z-index:1}
+  .sfi-foot p{margin:0;font-size:13px;color:#4b5563;font-weight:500}
+  .sfi-foot p.sub{margin-top:4px;font-size:12px;color:#8a94a3}
+  @media (max-width:700px){.trk:not(.searched) .trk .wm,.trk:not(.searched) .wm{top:50%;transform:translateY(-55%)}}
 </style>
 
 <div class="trk">
@@ -327,12 +335,7 @@
         </form>
       <div class="trk-hint">Your tracking number is on your receipt or confirmation message.</div>
     </div>
-    <section class="trk-feats" id="trkFeats">
-      <div class="trk-fc"><div class="trk-fi b1"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div><b>Air Freight</b><span>The fastest way to get your favorite online purchases into your hands.</span></div>
-      <div class="trk-fc"><div class="trk-fi b2"><svg viewBox="0 0 24 24"><path d="M2 20c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 6 0"/><path d="M4 17l-1.5-5h19L20 17"/><path d="M12 12V3"/><path d="M12 4l6 6H6z"/></svg></div><b>Sea Freight</b><span>Best value for big and heavy items.</span></div>
-      <div class="trk-fc"><div class="trk-fi b3"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><b>Live Updates</b><span>Enjoy peace of mind knowing where your package is.</span></div>
-    </section>
-  </div></header>
+    </div></header>
 
   <main class="trk-main"><div class="trk-in">
 
@@ -374,6 +377,7 @@
 
 
   </div></main>
+  <footer class="sfi-foot"><p>© 2026 Speed Freight Imports. All rights reserved.</p><p class="sub">Built by our team, continuously refined for you.</p></footer>
 
 </div>
 
@@ -432,7 +436,7 @@
     if (p.steps && p.steps.length) steps = p.steps;
     else steps = DEFAULT_STEPS.map(function (x) { return (sea && x === 'Flight Departed') ? 'Ship Departed' : x; });
     $('trkError').style.display = 'none';
-    $('trkFeats').style.display = 'none';
+    if ($('trkFeats')) $('trkFeats').style.display = 'none';
     $('rStore').textContent = p.store || '–';
     var qty = parseInt(p.items, 10);
     $('rItems').textContent = qty > 0 ? qty + (qty === 1 ? ' item' : ' items') : '–';
@@ -495,7 +499,7 @@
 
   function showError(title, text) {
     $('trkResult').style.display = 'none';
-    $('trkFeats').style.display = 'none';
+    if ($('trkFeats')) $('trkFeats').style.display = 'none';
     $('eTitle').textContent = title; $('eText').textContent = text;
     $('trkError').style.display = 'flex';
     document.querySelector('.trk').classList.add('searched');
