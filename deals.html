@@ -426,6 +426,7 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
 .db{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .db h3{margin:0;font-size:15px;line-height:1.35;font-weight:700;color:#0a0c10;min-height:40px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .lbl{font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;margin-bottom:-6px}
+.vs{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;font-size:13px;font-weight:700;color:#278be3!important;margin-top:-3px}.vs:hover{text-decoration:underline!important}.trk .vs svg{width:14px;height:14px;stroke-width:2.2}
 .pt{display:flex;flex-direction:column;gap:4px}
 .pt>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
 .pt-s{color:#6b7280}.pt-s span:last-child{text-decoration:line-through}
@@ -449,7 +450,7 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
 @media (max-width:760px){.dh{padding:26px 0 4px}.dh h1{font-size:30px}.dh p{font-size:14px}
 .track,.dload{grid-auto-columns:168px;gap:10px;margin:0 -24px;padding:0 24px 8px;scroll-padding:0 24px}.dload div{height:330px}
 .shelf.all .track{grid-template-columns:repeat(2,1fr);margin:0;padding:0 0 8px}
-.sh h2{font-size:19px}.pt>div{font-size:12px;gap:4px}.pt-o b{font-size:19px}.pt-d span:last-child{font-size:11px;padding:2px 5px}.db{padding:10px;gap:7px}.db h3{font-size:13px;min-height:35px}.pr b{font-size:18px}.pr s{font-size:12px}
+.sh h2{font-size:19px}.pt>div{font-size:12px;gap:4px}.vs{font-size:12px}.pt-o b{font-size:19px}.pt-d span:last-child{font-size:11px;padding:2px 5px}.db{padding:10px;gap:7px}.db h3{font-size:13px;min-height:35px}.pr b{font-size:18px}.pr s{font-size:12px}
 .off{left:8px;top:8px;font-size:12px}.store{right:8px;top:8px;font-size:11px}
 .calc{font-size:11.5px;padding:6px 8px}.calc .lg{display:none}.calc .sm{display:inline}.calc div{gap:4px}.lbl{font-size:10px}.excl{font-size:10.5px}
 .end{font-size:11px}.wa{font-size:13px;padding:9px 6px}.wa i{display:none}
@@ -502,7 +503,9 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
               '\nItem price: ' + money(x.price) + '\nIs it still available?';
     return '<article class="dc"><div class="dimg" style="' + (x.photo ? '' : 'background:' + ic[0] + ';') + 'color:' + ic[1] + '">' +
       (pct > 0 ? '<span class="off">-' + pct + '%</span>' : '') + (x.store ? '<span class="store">' + esc(x.store) + '</span>' : '') + img + '</div>' +
-      '<div class="db"><h3>' + esc(x.name) + '</h3><div class="pt">' +
+      '<div class="db"><h3>' + esc(x.name) + '</h3>' +
+      (x.link ? '<a class="vs" href="' + esc(x.link) + '" target="_blank" rel="noopener nofollow">View on ' + esc(x.store || 'store') + '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' : '') +
+      '<div class="pt">' +
       (x.was > x.price ? '<div class="pt-s"><span>' + esc(x.store || 'Store') + ' price</span><span>' + money(x.was) + '</span></div>' : '') +
       '<div class="pt-o"><span>Our price</span><b>' + money(x.price) + '</b></div>' +
       (pct > 0 ? '<div class="pt-d"><span>Discount</span><span>' + pct + '% off</span></div>' : '') +
