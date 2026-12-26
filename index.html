@@ -364,6 +364,9 @@
 
   /* live pill next to tabs */
   .sfi-right{display:flex;align-items:center;gap:12px}.sfi-live-m{display:none}@media (max-width:760px){.sfi-right .sfi-live{display:none!important}html body .trk:not(.searched) .sfi-live-m{display:block;width:100%;flex:0 0 100%;text-align:center;margin:0 0 10px}}
+
+  /* track button spinner */
+  html body .trk-form button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}html body .trk-form button:disabled{opacity:1!important;cursor:wait}.trk-spin{flex:none;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:trkSpin .7s linear infinite}@keyframes trkSpin{to{transform:rotate(360deg)}}
 </style>
 
 <div class="trk">
@@ -569,7 +572,7 @@
   function track(raw) {
     var tn = String(raw || '').replace(/\s+/g, '').toUpperCase();
     if (!tn) return;
-    var btn = $('trkBtn'); btn.disabled = true; btn.textContent = 'Searching…';
+    var btn = $('trkBtn'); btn.disabled = true; btn.innerHTML = '<span class="trk-spin" aria-hidden="true"></span>Searching…';
     call(tn).then(function (data) {
       if (data.steps && data.steps.length) steps = data.steps;
       showBanner(data.announcement);
