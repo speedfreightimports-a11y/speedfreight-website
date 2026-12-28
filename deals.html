@@ -398,7 +398,7 @@
   </div>
   <p class="note" id="dNote" hidden>Shipping is calculated on the actual weight of your package, rounded up to whole lbs (<span id="dRate">$5.00</span> per lb). Totals shown are estimates. Store prices can change, we confirm the final price on WhatsApp before you pay.</p>
 </div></main>
-<footer class="sfi-foot"><p>© 2026 Speed Freight Imports. All rights reserved.</p><p class="sub">Built by our team, continuously refined for you.</p></footer>
+<footer class="sfi-foot"><p class="sfi-mail"><button type="button" data-contact><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>Email us</button></p><p>© 2026 Speed Freight Imports. All rights reserved.</p><p class="sub">Built by our team, continuously refined for you.</p></footer>
 </div>
 <style>
 html,body{background:#F6F6F6!important}
@@ -441,6 +441,7 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
 .calc .tot{border-top:1px solid #e9ecf3;padding-top:5px;margin-top:2px;color:#0e3f78;font-weight:800}
 .end{display:flex;align-items:center;gap:6px;font-size:13px;color:#6b7280}.trk .end svg{width:15px;height:15px}
 .wa{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:#17a34a;color:#fff!important;font-weight:700;font-size:14px;padding:11px;border-radius:12px;transition:background .15s}
+.acts{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .wa{margin-top:0}.em{font:inherit;display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#0a0c10;border:1.5px solid #d6dbe3;font-weight:700;font-size:14px;padding:10px;border-radius:12px;cursor:pointer;transition:border-color .15s,color .15s}.em:hover{border-color:#278be3;color:#278be3}.trk .em svg{width:17px;height:17px}
 .wa:hover{background:#12893d}.wa i{font-style:normal}.trk .wa svg{width:17px;height:17px}
 .note{text-align:center;color:#6b7280;font-size:13px;margin:10px auto 0;max-width:640px}
 .dempty{background:#fff;border-radius:20px;padding:40px 24px;text-align:center;max-width:560px;margin:10px auto;box-shadow:0 8px 24px -12px rgba(15,23,42,.12)}
@@ -456,7 +457,7 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
 .grid{grid-template-columns:repeat(2,1fr);gap:10px}.chips{margin:0 -24px 14px;padding:0 24px}.chips button{font-size:13px;padding:7px 13px}.cat{font-size:10px}.sh h2{font-size:19px}.pt>div{font-size:12px;gap:4px}.vs{font-size:12px}.pt-o b{font-size:19px}.pt-d span:last-child{font-size:11px;padding:2px 5px}.db{padding:10px;gap:7px}.db h3{font-size:13px;min-height:35px}.pr b{font-size:18px}.pr s{font-size:12px}
 .off{left:8px;top:8px;font-size:12px}.store{right:8px;top:8px;font-size:11px}
 .calc{font-size:11.5px;padding:6px 8px}.calc .lg{display:none}.calc .sm{display:inline}.calc div{gap:4px}.lbl{font-size:10px}.excl{font-size:10.5px}
-.end{font-size:11px}.wa{font-size:13px;padding:9px 6px}.wa i{display:none}
+.end{font-size:11px}.wa{font-size:13px;padding:9px 6px}.wa i{display:none}.acts{grid-template-columns:1fr;gap:6px}.em{font-size:13px;padding:8px 6px}
 .sfi-tabs a{padding:6px 13px;font-size:13px}.trk-logo{height:28px}.trk-brand{gap:7px}.trk-brand span{font-size:15px}}
 @media (max-width:359px){.trk-brand span{display:none}}@media (max-width:380px){.sfi-tabs a{padding:6px 10px!important}html body .trk-brand span{font-size:14px!important}html body .trk-logo{height:24px!important}}
 </style>
@@ -486,7 +487,14 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
     return d <= 0 ? 'ends today' : d === 1 ? 'ends tomorrow' : 'ends in ' + d + ' days';
   }
 
+  var SFI_ITEMS = [];
+  var EMI = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>';
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ask]'); if (!b || !window.SFI_CONTACT) return;
+    window.SFI_CONTACT(SFI_ITEMS[+b.getAttribute('data-ask')]);
+  });
   function card(x, rate) {
+    var id = SFI_ITEMS.push(x) - 1;
     var ic = ICON[x.category] || ICON.Other;
     var pct = x.was > x.price ? Math.round((1 - x.price / x.was) * 100) : 0;
     var lbs = x.weight > 0 ? Math.ceil(x.weight) : 0;
@@ -515,7 +523,8 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
       '</div>' +
       '<span class="excl">Shipping not included</span>' + calc +
       (info ? '<div class="end">' + CLK + esc(info) + '</div>' : '') +
-      '<a class="wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' + WAI + '<span><i>Order via </i>WhatsApp</span></a></div></article>';
+      '<div class="acts"><a class="wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' + WAI + '<span>WhatsApp</span></a>' +
+      '<button type="button" class="em" data-ask="' + id + '">' + EMI + '<span>Email</span></button></div></div></article>';
   }
 
   function render(data) {
@@ -549,6 +558,115 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
 
   if (!API_URL) { render(window.DEMO_DEALS || { deals: [], rate: 5 }); return; }
   fetch(API_URL + '?deals=1&_=' + Date.now()).then(function (r) { return r.json(); }).then(render).catch(fail);
+})();
+</script>
+
+<!-- contact form ("Email us" / "Ask about this item") -->
+<div class="cf-back" id="cfBack" hidden>
+  <div class="cf-box" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+    <button type="button" class="cf-x" id="cfClose" aria-label="Close">&times;</button>
+    <form id="cfForm" novalidate>
+      <h2 id="cfTitle">Email us</h2>
+      <p class="cf-sub" id="cfSub">Send us a message and we'll reply by email as soon as possible.</p>
+      <div class="cf-item" id="cfItem" hidden>
+        <div class="cf-thumb" id="cfThumb"></div>
+        <div><b id="cfItemName"></b><span id="cfItemInfo"></span></div>
+      </div>
+      <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="150" required></label>
+      <label>Phone / WhatsApp <em>(optional)</em><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>Message<textarea name="message" rows="4" maxlength="3000" required></textarea></label>
+      <input name="website" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="cf-err" id="cfErr" hidden></p>
+      <button type="submit" class="cf-send" id="cfSend">Send message</button>
+    </form>
+    <div class="cf-done" id="cfDone" hidden>
+      <div class="cf-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2>Message sent!</h2>
+      <p>Thanks for reaching out. We'll reply to your email soon.</p>
+      <button type="button" class="cf-send" id="cfDoneBtn">Close</button>
+    </div>
+  </div>
+</div>
+<style>
+.sfi-foot .sfi-mail{margin:0 0 10px}
+.sfi-mail button{font:inherit;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;border:1px solid #e3e6ec;background:#fff;color:#0a0c10;cursor:pointer;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.sfi-mail button:hover{border-color:#278be3;color:#278be3}
+.sfi-mail svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cf-back{position:fixed;inset:0;z-index:100;background:rgba(10,12,16,.45);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.cf-back[hidden]{display:none!important}
+.cf-box{position:relative;background:#fff;border-radius:22px;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;padding:28px 26px 24px;box-shadow:0 30px 60px -20px rgba(15,23,42,.45);color:#0a0c10;box-sizing:border-box}
+.cf-box *{box-sizing:border-box}
+.cf-box h2{margin:0 0 4px;font-size:22px;letter-spacing:-.3px;padding-right:36px}
+.cf-sub{margin:0 0 16px;color:#6b7280;font-size:14px}
+.cf-item{display:flex;gap:12px;align-items:center;background:#f6f7f9;border:1px solid #eceef2;border-radius:14px;padding:10px;margin:0 0 14px}
+.cf-item[hidden]{display:none!important}
+.cf-thumb{flex:none;width:52px;height:52px;border-radius:10px;background:#fff center/contain no-repeat;border:1px solid #eceef2}
+.cf-item b{display:block;font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cf-item span{display:block;font-size:13px;color:#15803D;font-weight:700;margin-top:2px}
+.cf-box label{display:block;font-size:13px;font-weight:700;margin-bottom:12px}
+.cf-box label em{font-style:normal;font-weight:500;color:#9ca3af}
+.cf-box input,.cf-box textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:15px;font-weight:500;padding:11px 13px;border:1px solid #dfe3ea;border-radius:12px;background:#fafbfc;color:#0a0c10;outline:none;resize:vertical}
+.cf-box input:focus,.cf-box textarea:focus{border-color:#278be3;background:#fff;box-shadow:0 0 0 4px rgba(39,139,227,.12)}
+.cf-box .cf-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cf-err{margin:0 0 12px;background:#FDECEE;color:#B8121C;font-size:13px;font-weight:600;padding:9px 12px;border-radius:10px}
+.cf-err[hidden],.cf-done[hidden],#cfForm[hidden]{display:none!important}
+.cf-send{width:100%;border:0;border-radius:12px;background:#E41E2B;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:13px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(228,30,43,.55)}
+.cf-send:hover{background:#C8141F}.cf-send:disabled{opacity:.65;cursor:wait}
+.cf-x{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;border:0;background:#f1f2f5;color:#374151;font-size:22px;line-height:1;cursor:pointer}
+.cf-done{text-align:center;padding:10px 0 4px}.cf-done p{color:#4b5563;margin:6px 0 20px}
+.cf-ok{width:60px;height:60px;border-radius:50%;background:#EAF7EF;color:#15803D;display:grid;place-items:center;margin:0 auto 12px}
+.cf-ok svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+(function () {
+  var URL = 'https://script.google.com/macros/s/AKfycbzIyPWDqf8bXFeMkNvGY2JHERimLhPztFtGJ6yfh4Z6CVj9dm7_kEFeiTA_4w_JQ0lY/exec';
+  var g = function (id) { return document.getElementById(id); };
+  var back = g('cfBack'), form = g('cfForm'), err = g('cfErr'), send = g('cfSend'), done = g('cfDone'), last = null, item = null;
+  var money = function (n) { return '$' + Number(n).toFixed(2); };
+  // open(product?) – product: {name, store, price, link, photo}
+  window.SFI_CONTACT = function (p) {
+    last = document.activeElement; item = p || null;
+    form.hidden = false; done.hidden = true; err.hidden = true;
+    g('cfTitle').textContent = item ? 'Ask about this item' : 'Email us';
+    g('cfSub').textContent = item ? 'Have a question about this deal? Send it and we\u2019ll reply by email.' : 'Send us a message and we\u2019ll reply by email as soon as possible.';
+    g('cfItem').hidden = !item;
+    if (item) {
+      g('cfItemName').textContent = item.name;
+      g('cfItemInfo').textContent = 'Our price ' + money(item.price) + (item.store ? ' \u00b7 ' + item.store : '');
+      g('cfThumb').style.backgroundImage = item.photo ? 'url("' + String(item.photo).replace(/"/g, '%22') + '")' : 'none';
+      if (!form.elements.message.value) form.elements.message.placeholder = 'e.g. Is this still available? How long does delivery take?';
+    } else form.elements.message.placeholder = '';
+    back.hidden = false; document.body.style.overflow = 'hidden';
+    setTimeout(function () { form.elements.name.focus(); }, 30);
+  };
+  function close() { back.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
+  function fail(t) { err.textContent = t; err.hidden = false; }
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-contact]')) { e.preventDefault(); window.SFI_CONTACT(); } });
+  form.addEventListener('input', function () { err.hidden = true; });
+  g('cfClose').onclick = close; g('cfDoneBtn').onclick = close;
+  back.addEventListener('click', function (e) { if (e.target === back) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !back.hidden) close(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault(); err.hidden = true;
+    var f = form.elements, d = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+      message: f.message.value.trim(), website: f.website.value, page: /deals/.test(location.pathname) ? 'Deals page' : 'Tracking page' };
+    if (item) { d.product = item.name; d.store = item.store || ''; d.price = money(item.price); d.link = item.link || ''; }
+    if (!d.name) return fail('Please enter your name.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return fail('Please enter a valid email address.');
+    if (d.message.length < 2) return fail('Please type your message.');
+    send.disabled = true; send.textContent = 'Sending...';
+    fetch(URL, { method: 'POST', body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r && r.ok) { form.reset(); form.hidden = true; done.hidden = false; return; }
+        fail(r && r.error === 'wait' ? 'You just sent a message. Please wait a minute before sending another.'
+          : r && r.error === 'invalid' ? 'Please check your name, email and message.'
+          : 'Sorry, the message could not be sent. Please try again or contact us on WhatsApp.');
+      })
+      .catch(function () { fail('Sorry, the message could not be sent. Please check your connection and try again.'); })
+      .then(function () { send.disabled = false; send.textContent = 'Send message'; });
+  });
 })();
 </script>
 </body>
