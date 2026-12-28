@@ -626,9 +626,11 @@
   if (!box) return;
   try { inp.value = localStorage.getItem('sfi_email') || ''; } catch (e) {}
   window.SFI_AFTER_RENDER = function (p, done) {
-    box.hidden = !!done; box.setAttribute('data-tn', p.tracking || '');
+    box.hidden = !!done || mine().indexOf(p.tracking) > -1; box.setAttribute('data-tn', p.tracking || '');
     form.hidden = false; msg.hidden = true; msg.className = 'tn-msg';
   };
+  function mine() { try { return JSON.parse(localStorage.getItem('sfi_subs') || '[]'); } catch (e) { return []; } }
+  function remember(tn) { try { var l = mine(); if (l.indexOf(tn) < 0) { l.push(tn); localStorage.setItem('sfi_subs', JSON.stringify(l.slice(-50))); } } catch (e) {} }
   function say(t, ok) { msg.textContent = t; msg.className = 'tn-msg' + (ok ? ' ok' : ''); msg.hidden = false; }
   inp.addEventListener('input', function () { msg.hidden = true; });
   form.addEventListener('submit', function (e) {
@@ -641,6 +643,7 @@
       .then(function (r) {
         if (r && r.ok) {
           try { localStorage.setItem('sfi_email', email); } catch (e) {}
+          remember(tn);
           form.hidden = true;
           say(r.already ? '\u2713 You\u2019re already signed up for updates on this package.'
                         : '\u2713 Done! We\u2019ll email ' + email + ' when this package\u2019s status changes. Check your inbox for a confirmation.', true);
