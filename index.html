@@ -428,6 +428,10 @@
         <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
              <div><div class="trk-label">Last update</div><b id="rUpd">–</b></div></div>
       </div>
+      <div class="trk-hist" id="rHistWrap">
+        <h3>Tracking history</h3>
+        <ol id="rHist"></ol>
+      </div>
       <div class="trk-notify" id="rNotify" hidden>
         <div class="tn-ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
         <div class="tn-body">
@@ -436,10 +440,6 @@
           <form id="tnForm" novalidate><input id="tnEmail" type="email" placeholder="Your email address" autocomplete="email" maxlength="150" aria-label="Your email address"><input id="tnHp" class="tn-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="tnBtn" type="submit">Notify me</button></form>
           <p class="tn-msg" id="tnMsg" hidden></p>
         </div>
-      </div>
-      <div class="trk-hist" id="rHistWrap">
-        <h3>Tracking history</h3>
-        <ol id="rHist"></ol>
       </div>
     </section>
 
