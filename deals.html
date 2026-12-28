@@ -669,5 +669,36 @@ html body .trk,html body .trk:not(.searched){background:#F6F6F6!important}
   });
 })();
 </script>
+<script>
+/* website stats -> StatsLog tab in the Google Sheet */
+(function () {
+  var U = 'https://script.google.com/macros/s/AKfycbzIyPWDqf8bXFeMkNvGY2JHERimLhPztFtGJ6yfh4Z6CVj9dm7_kEFeiTA_4w_JQ0lY/exec';
+  var page = /deals/.test(location.pathname) ? 'Deals' : 'Track';
+  window.SFI_STAT = function (ev, item) {
+    try {
+      if (navigator.webdriver) return;
+      var b = JSON.stringify({ action: 'hit', ev: ev, page: page, item: item || '' });
+      if (navigator.sendBeacon) navigator.sendBeacon(U, new Blob([b], { type: 'text/plain' }));
+      else fetch(U, { method: 'POST', body: b, keepalive: true, mode: 'no-cors' });
+    } catch (e) {}
+  };
+  window.SFI_STAT('view');
+  try {
+    var d = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem('sfi_day') !== d) { localStorage.setItem('sfi_day', d); window.SFI_STAT('visitor'); }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* count clicks on deal buttons */
+document.addEventListener('click', function (e) {
+  if (!window.SFI_STAT) return;
+  var t = e.target, c = t.closest('.dc'), n = c ? ((c.querySelector('h3') || {}).textContent || '') : '(general)';
+  if (!c && !t.closest('.dempty')) return;
+  if (t.closest('.wa')) window.SFI_STAT('wa', n);
+  else if (t.closest('.em')) window.SFI_STAT('email', n);
+  else if (t.closest('.vs')) window.SFI_STAT('amazon', n);
+}, true);
+</script>
 </body>
 </html>
