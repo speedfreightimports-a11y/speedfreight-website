@@ -432,14 +432,6 @@
         <h3>Tracking history</h3>
         <ol id="rHist"></ol>
       </div>
-      <div class="trk-notify" id="rNotify" hidden>
-        <div class="tn-ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-        <div class="tn-body">
-          <b>Get updates by email</b>
-          <span>We'll email you when the status of this package changes.</span>
-          <form id="tnForm" novalidate><input id="tnEmail" type="email" placeholder="Your email address" autocomplete="email" maxlength="150" aria-label="Your email address"><input id="tnHp" class="tn-hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button id="tnBtn" type="submit">Notify me</button></form>
-          <p class="tn-msg" id="tnMsg" hidden></p>
-        </div>
       </div>
     </section>
 
@@ -567,7 +559,6 @@
     $('rHistWrap').style.display = (p.history && p.history.length) ? 'block' : 'none';
     $('trkResult').style.display = 'block';
     document.querySelector('.trk').classList.add('searched');
-    if (window.SFI_AFTER_RENDER) window.SFI_AFTER_RENDER(p, isDone);
     if (window.innerWidth > 900) $('trkResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -604,62 +595,6 @@
 })();
 </script>
 
-<style>
-.trk-notify{display:flex;gap:14px;align-items:flex-start;margin:0 28px 26px;padding:16px 18px;border-radius:16px;background:#ecf5fd;border:1px solid #d6e8fa}
-.trk-notify[hidden],#tnForm[hidden],.tn-msg[hidden]{display:none!important}
-.tn-ic{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;color:#278be3;display:grid;place-items:center}
-.tn-body{flex:1;min-width:0}.tn-body>b{display:block;font-size:15px;color:#0a0c10}.tn-body>span{display:block;font-size:13.5px;color:#4b5563;margin:2px 0 10px}
-#tnForm{display:flex;gap:8px;flex-wrap:wrap}
-#tnForm input[type=email]{flex:1;min-width:180px;font:inherit;font-size:15px;padding:11px 13px;border:1px solid #cfe0f2;border-radius:12px;background:#fff;color:#0a0c10;outline:none}
-#tnForm input[type=email]:focus{border-color:#278be3;box-shadow:0 0 0 4px rgba(39,139,227,.14)}
-#tnForm .tn-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-#tnForm button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:12px;padding:11px 20px;background:#278be3;color:#fff;cursor:pointer}
-#tnForm button:hover{background:#1f74c2}#tnForm button:disabled{opacity:.7;cursor:wait}
-.tn-msg{margin:8px 0 0;font-size:13.5px;font-weight:600;color:#B8121C}.tn-msg.ok{color:#15803D;margin-top:0}
-@media (max-width:600px){.trk-notify{margin:0 16px 20px;padding:14px}.tn-ic{display:none}#tnForm button{flex:1 0 100%}}
-</style>
-<script>
-(function () {
-  var U = 'https://script.google.com/macros/s/AKfycbzIyPWDqf8bXFeMkNvGY2JHERimLhPztFtGJ6yfh4Z6CVj9dm7_kEFeiTA_4w_JQ0lY/exec';
-  var g = function (id) { return document.getElementById(id); };
-  var box = g('rNotify'), form = g('tnForm'), msg = g('tnMsg'), btn = g('tnBtn'), inp = g('tnEmail');
-  if (!box) return;
-  try { inp.value = localStorage.getItem('sfi_email') || ''; } catch (e) {}
-  window.SFI_AFTER_RENDER = function (p, done) {
-    box.hidden = !!done || mine().indexOf(p.tracking) > -1; box.setAttribute('data-tn', p.tracking || '');
-    form.hidden = false; msg.hidden = true; msg.className = 'tn-msg';
-  };
-  function mine() { try { return JSON.parse(localStorage.getItem('sfi_subs') || '[]'); } catch (e) { return []; } }
-  function remember(tn) { try { var l = mine(); if (l.indexOf(tn) < 0) { l.push(tn); localStorage.setItem('sfi_subs', JSON.stringify(l.slice(-50))); } } catch (e) {} }
-  function say(t, ok) { msg.textContent = t; msg.className = 'tn-msg' + (ok ? ' ok' : ''); msg.hidden = false; }
-  inp.addEventListener('input', function () { msg.hidden = true; });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = inp.value.trim(), tn = box.getAttribute('data-tn');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say('Please enter a valid email address.');
-    btn.disabled = true; btn.textContent = 'Saving...';
-    fetch(U, { method: 'POST', body: JSON.stringify({ action: 'subscribe', tn: tn, email: email, website: g('tnHp').value }) })
-      .then(function (r) { return r.json(); })
-      .then(function (r) {
-        if (r && r.ok) {
-          try { localStorage.setItem('sfi_email', email); } catch (e) {}
-          remember(tn);
-          form.hidden = true;
-          say(r.already ? '\u2713 You\u2019re already signed up for updates on this package.'
-                        : '\u2713 Done! We\u2019ll email ' + email + ' when this package\u2019s status changes. Check your inbox for a confirmation.', true);
-          return;
-        }
-        say(r && r.error === 'wait' ? 'Please wait a few seconds and try again.'
-          : r && r.error === 'limit' ? 'This package already has the maximum number of email sign-ups.'
-          : r && r.error === 'notfound' ? 'We couldn\u2019t find this tracking number.'
-          : r && r.error === 'invalid' ? 'Please enter a valid email address.'
-          : 'Sorry, that didn\u2019t work. Please try again in a moment.');
-      })
-      .catch(function () { say('Sorry, that didn\u2019t work. Please check your connection and try again.'); })
-      .then(function () { btn.disabled = false; btn.textContent = 'Notify me'; });
-  });
-})();
-</script>
 <script>
 /* website stats -> StatsLog tab in the Google Sheet */
 (function () {
